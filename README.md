@@ -17,5 +17,5 @@ Bộ **Leaf Disease Detection Dataset** do **Trần Văn Trung và Võ Duy Nhấ
 
 ## Các giai đoạn liên quan
 
-- [LeafFormer tại ICEBA 2026](https://github.com/vonhat204/leafformer-iceba2026)
+- [LeafFormer tại ICEBA 2026](https://github.com/vonhat204/leafformer)
 - [LeafFormer Q2 đang phát triển](https://github.com/vonhat204/leafformer-q2)
