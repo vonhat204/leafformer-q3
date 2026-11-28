@@ -1,0 +1,91 @@
+{
+  "status": "complete",
+  "provider": "Kaggle",
+  "gpu": "Tesla T4",
+  "training_performed": false,
+  "models": [
+    {
+      "id": "adaptive_softmax_seed42",
+      "seed": 42,
+      "epoch": 52,
+      "cases": 264,
+      "primary_scored": 188,
+      "checkpoint_sha256": "7753e70d0f587b0b3da219ab4b62f6d7b7fd09f5ff85963161d15b4bdf9efbb1",
+      "state_before": "fdaf7084f1a5d0704c4d9f662222907a6cf8b62a5e87b519d0108618d4c01d30",
+      "state_after": "fdaf7084f1a5d0704c4d9f662222907a6cf8b62a5e87b519d0108618d4c01d30",
+      "metrics": {
+        "iou": 0.2553875256727408,
+        "control_iou": 0.07670987428659741,
+        "dice": 0.3575000898059831,
+        "control_dice": 0.131556704877348,
+        "precision": 0.3087148474516593,
+        "control_precision": 0.11746841068102104,
+        "recall": 0.7598477535512466,
+        "control_recall": 0.26103533388474653
+      },
+      "case_seconds_sum": 463.0485914000002,
+      "verified_input_manifest": "57d09b82370f1fae46dde18298f352b7c4e557186868c185ecab72ce171cfc13"
+    },
+    {
+      "id": "adaptive_softmax_seed123",
+      "seed": 123,
+      "epoch": 53,
+      "cases": 264,
+      "primary_scored": 188,
+      "checkpoint_sha256": "a8e716546fc2cdf81b125c5a77fd28a300318d0b8f0a818a183598acc0f2efa2",
+      "state_before": "e702af2e445f807885851c93db34068682a719dfba222bf89b8cac8bc5438051",
+      "state_after": "e702af2e445f807885851c93db34068682a719dfba222bf89b8cac8bc5438051",
+      "metrics": {
+        "iou": 0.23801608593122087,
+        "control_iou": 0.07509070458150924,
+        "dice": 0.3405594271838755,
+        "control_dice": 0.12922086711496505,
+        "precision": 0.2957211774672779,
+        "control_precision": 0.11713625610527288,
+        "recall": 0.7425165655226041,
+        "control_recall": 0.2536492574572235
+      },
+      "case_seconds_sum": 460.96290156600014,
+      "verified_input_manifest": "57d09b82370f1fae46dde18298f352b7c4e557186868c185ecab72ce171cfc13"
+    },
+    {
+      "id": "adaptive_softmax_seed2026",
+      "seed": 2026,
+      "epoch": 59,
+      "cases": 264,
+      "primary_scored": 188,
+      "checkpoint_sha256": "417c6f93b61789ccb7642e34d7a728b31f37b3a2d40ef8da46c88e72a91f61c9",
+      "state_before": "fdb4416d13147bd2e54bbc5808a09dd299bea5b58aa3ab55ac986fcda07ea86b",
+      "state_after": "fdb4416d13147bd2e54bbc5808a09dd299bea5b58aa3ab55ac986fcda07ea86b",
+      "metrics": {
+        "iou": 0.24516277723580432,
+        "control_iou": 0.07613945145338714,
+        "dice": 0.3475087916175431,
+        "control_dice": 0.13072209330109255,
+        "precision": 0.3003119433288944,
+        "control_precision": 0.11700639498690486,
+        "recall": 0.7524598952070023,
+        "control_recall": 0.26244624413560147
+      },
+      "case_seconds_sum": 458.88543895099906,
+      "verified_input_manifest": "57d09b82370f1fae46dde18298f352b7c4e557186868c185ecab72ce171cfc13"
+    }
+  ],
+  "kaggle_environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "sklearn": "1.6.1",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu": "Tesla T4",
+    "gpu_properties": "_CudaDeviceProperties(name='Tesla T4', major=7, minor=5, total_memory=14911MB, multi_processor_count=40, uuid=1f657b3b-a961-6b24-77f3-ccff93c26015, pci_bus_id=0, pci_device_id=4, pci_domain_id=0, L2_cache_size=4MB)",
+    "visible_devices": "0",
+    "tf32": false,
+    "amp": false,
+    "compile": false,
+    "flop_counter_source_sha256": "cea162134c3d7e3a909551f86dd2077c521a4a96e126a29707c76f6cd0766224"
+  },
+  "source_zip_sha256": "c9258ae7bed6932f3bb3c1ecaee60e7b20f422482c99e88418ee01563276356e"
+}

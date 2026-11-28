@@ -1,0 +1,224 @@
+{
+  "status": "RELEASED_SCOPED_CONTROLLED_EXPERIMENT",
+  "training_allowed": true,
+  "split_released": true,
+  "created_utc": "2026-10-14T23:09:50.724863+00:00",
+  "original_n01_audit_status": "FAIL_PRESERVED",
+  "biological_independence_established": false,
+  "expert_labels_validated": false,
+  "untouched_external_test": false,
+  "images": 8370,
+  "groups": 7390,
+  "source_files": {
+    "leafformer_locked_architecture.py": {
+      "bytes": 17409,
+      "sha256": "4e6cc38571ce8cef20c30fdb9cfdedc3371c9ac969f60e491c9471ad4e4017e5"
+    },
+    "controlled_fusion.py": {
+      "bytes": 2713,
+      "sha256": "dd9e27b3af12e3b8c8bd456c8f2bac2b79f64db588c6cb5d85d785f9d5aa6856"
+    },
+    "controlled_training_components.py": {
+      "bytes": 2643,
+      "sha256": "6b98247e7a15c42aeed171e48d6effcbf8da2b3a83819d339025d573c4f5c60f"
+    },
+    "cache_primitives.py": {
+      "bytes": 1929,
+      "sha256": "47df4e5006689e5ee7c953f9122e28ace1ca7f2cb6de3f87c5ef366f594a1bf2"
+    },
+    "training_rules.py": {
+      "bytes": 2459,
+      "sha256": "4f38ec39b19ad38d387fbf4b261c2633565c1ced38df06ae7b08dddf79d134b0"
+    },
+    "kaggle_controlled_trainer.py": {
+      "bytes": 14877,
+      "sha256": "f862b1edad612e5c342d382e60c649de1afcf4cf5b5eb99610bd0ab8e8eaf087"
+    },
+    "TRAINING_RECIPE.json": {
+      "bytes": 5894,
+      "sha256": "1c52fbcc3d2db26db8f8db645fc95be7bae5154d62327eb2291409175698afe5"
+    },
+    "ENVIRONMENT_LOCK.json": {
+      "bytes": 3922,
+      "sha256": "a8c84503ec5f6783cac280cd3f9d36e1a09e2247c4e139bf003f8e24f7a116fa"
+    },
+    "CANDIDATE_ASSIGNMENT.json": {
+      "bytes": 3461225,
+      "sha256": "ad36454272a22ea3d51f819fce757387655708d4276c7efe1cc6bf1be3e0744a"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 5102,
+      "sha256": "06212be2d2dd1f792e197a721adf496b9569d4d1aad16ba8697811b83ec5656e"
+    }
+  },
+  "cache_files": {
+    "CACHE_INDEX.json": {
+      "bytes": 22590815,
+      "sha256": "b0c614a53d0d0a910cbcd3424abca82702a313c761776d1632fde24443972d55"
+    },
+    "RESULT.json": {
+      "bytes": 581,
+      "sha256": "b5740452d227367c348b0e416fd54a5f1716ea90187a3a9d7094d813c427fe1b"
+    },
+    "canonical_uint8_train.npy": {
+      "bytes": 881943680,
+      "sha256": "b7652c4e1823be6eb99bd411fa15df1d6b157d3507bf737dc07b670a7dd12c15"
+    },
+    "canonical_uint8_val.npy": {
+      "bytes": 189364352,
+      "sha256": "64f197d782144c2f9b2ede6af26a59c1362635c42713a79dfaebdfc5af26662a"
+    },
+    "canonical_uint8_test.npy": {
+      "bytes": 188611712,
+      "sha256": "b84f68086aea5f5ba49dd5c069a5bf5afb6af6b675c9aab9e9c1ceeb8ec081a4"
+    }
+  },
+  "evidence": [
+    {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\09_ket_qua_n01\\run358437627\\LOCAL_AUDIT.json",
+      "bytes": 689,
+      "sha256": "4abb30fce05d288c99811bedb791137393ea95aa79043eec2d02245720f28870"
+    },
+    {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\03_nhom_anh_va_chia_tap\\qualification_metadata_r1\\QUALIFICATION.json",
+      "bytes": 5102,
+      "sha256": "06212be2d2dd1f792e197a721adf496b9569d4d1aad16ba8697811b83ec5656e"
+    },
+    {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\03_nhom_anh_va_chia_tap\\candidate_all_relations_seed42\\CANDIDATE_ASSIGNMENT.json",
+      "bytes": 3461225,
+      "sha256": "ad36454272a22ea3d51f819fce757387655708d4276c7efe1cc6bf1be3e0744a"
+    },
+    {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\17_n04_giao_thuc_va_gpu\\source\\TRAINING_RECIPE.json",
+      "bytes": 5894,
+      "sha256": "1c52fbcc3d2db26db8f8db645fc95be7bae5154d62327eb2291409175698afe5"
+    },
+    {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\17_n04_giao_thuc_va_gpu\\ENVIRONMENT_LOCK.json",
+      "bytes": 3922,
+      "sha256": "a8c84503ec5f6783cac280cd3f9d36e1a09e2247c4e139bf003f8e24f7a116fa"
+    },
+    {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\20_n06_kiem_tra_vong_train\\run358476464\\LOCAL_VERIFICATION.json",
+      "bytes": 17061,
+      "sha256": "dde40ff717ee7a228b0550b6f090a1c966748873f5dedf1a5420017180c78b66"
+    },
+    {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\18_n05_cache_anh_co_dinh\\run358473688\\LOCAL_VERIFICATION.json",
+      "bytes": 6214,
+      "sha256": "535c2a9b0772b99283f69e083d890f56daa2bf0603b3ae0385aafb8dd7cfe669"
+    }
+  ],
+  "allowed_job_ids": [
+    "adaptive_softmax_seed42",
+    "fixed_equal_average_seed42",
+    "concatenation_seed42",
+    "adaptive_softmax_seed123",
+    "fixed_equal_average_seed123",
+    "concatenation_seed123",
+    "adaptive_softmax_seed2026",
+    "fixed_equal_average_seed2026",
+    "concatenation_seed2026",
+    "mobilenet_v3_large_seed42",
+    "efficientnet_v2_s_seed42",
+    "mobilenet_v3_large_seed123",
+    "efficientnet_v2_s_seed123",
+    "mobilenet_v3_large_seed2026",
+    "efficientnet_v2_s_seed2026"
+  ],
+  "run_plan": [
+    {
+      "job_id": "adaptive_softmax_seed42",
+      "seed": 42,
+      "model": "adaptive_softmax"
+    },
+    {
+      "job_id": "fixed_equal_average_seed42",
+      "seed": 42,
+      "model": "fixed_equal_average"
+    },
+    {
+      "job_id": "concatenation_seed42",
+      "seed": 42,
+      "model": "concatenation"
+    },
+    {
+      "job_id": "adaptive_softmax_seed123",
+      "seed": 123,
+      "model": "adaptive_softmax"
+    },
+    {
+      "job_id": "fixed_equal_average_seed123",
+      "seed": 123,
+      "model": "fixed_equal_average"
+    },
+    {
+      "job_id": "concatenation_seed123",
+      "seed": 123,
+      "model": "concatenation"
+    },
+    {
+      "job_id": "adaptive_softmax_seed2026",
+      "seed": 2026,
+      "model": "adaptive_softmax"
+    },
+    {
+      "job_id": "fixed_equal_average_seed2026",
+      "seed": 2026,
+      "model": "fixed_equal_average"
+    },
+    {
+      "job_id": "concatenation_seed2026",
+      "seed": 2026,
+      "model": "concatenation"
+    },
+    {
+      "job_id": "mobilenet_v3_large_seed42",
+      "seed": 42,
+      "model": "mobilenet_v3_large"
+    },
+    {
+      "job_id": "efficientnet_v2_s_seed42",
+      "seed": 42,
+      "model": "efficientnet_v2_s"
+    },
+    {
+      "job_id": "mobilenet_v3_large_seed123",
+      "seed": 123,
+      "model": "mobilenet_v3_large"
+    },
+    {
+      "job_id": "efficientnet_v2_s_seed123",
+      "seed": 123,
+      "model": "efficientnet_v2_s"
+    },
+    {
+      "job_id": "mobilenet_v3_large_seed2026",
+      "seed": 2026,
+      "model": "mobilenet_v3_large"
+    },
+    {
+      "job_id": "efficientnet_v2_s_seed2026",
+      "seed": 2026,
+      "model": "efficientnet_v2_s"
+    }
+  ],
+  "cache_run_id": "358473688",
+  "cache_version": 1,
+  "scope": "Post-hoc internal comparison using reference folder labels and conservative similarity groups; not a fully validated biological split.",
+  "held_out_test_policy": "No test predictions until the prespecified primary fusion fits are frozen; no tuning/crop/label/threshold decisions using test.",
+  "limitations": [
+    "The assigned similarity groups do not establish physical leaf/tree independence.",
+    "Folder labels are reference annotations, not newly expert-validated diagnoses.",
+    "The auxiliary-loss distinction between LeafFormer and baseline architectures must be disclosed.",
+    "Equal training budgets do not establish each architecture best achievable accuracy.",
+    "Three seeds permit only limited estimation of training variability."
+  ],
+  "no_test_driven_exclusions": true,
+  "old_checkpoints_allowed": false,
+  "synthetic_weights_allowed": false,
+  "max_concurrent_gpu": 1,
+  "quota_purchases": false,
+  "paper_rewrite": "WAIT_FOR_NHAT"
+}

@@ -1,0 +1,14 @@
+reference_class,train,validation,test,total
+Guava_Cephaleuros_virescens,386,83,83,552
+Guava_Healthy,264,57,57,378
+Guava_Sooty_Mold,228,49,49,326
+Guava_Whitefly,749,161,160,1070
+Mango_Anthracnose,451,97,96,644
+Mango_Gall,768,165,164,1097
+Mango_Healthy,474,101,102,677
+Mango_Powdery_Mildew,250,54,53,357
+Pomelo_Cephaleuros_virescens,745,160,159,1064
+Pomelo_Healthy,445,95,95,635
+Pomelo_Leaf_Miner,721,155,154,1030
+Pomelo_Orange_Mold,378,81,81,540
+Total,5859,1258,1253,8370

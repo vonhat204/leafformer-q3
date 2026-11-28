@@ -1,0 +1,4 @@
+comparison,role,delta_macro_f1_pp,ci95_low_pp,ci95_high_pp,n_resamples,rng_seed
+Adaptive NoKD - Fixed Equal,Primary,0.39,-0.38,1.17,2000,20261015
+Adaptive NoKD - Concat,Primary,0.84,-0.07,1.78,2000,20261015
+Adaptive KD - Adaptive NoKD,Secondary,-0.92,-1.78,-0.13,2000,20261015

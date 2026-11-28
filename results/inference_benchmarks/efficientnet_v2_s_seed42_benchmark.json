@@ -1,0 +1,49 @@
+{
+  "job_id": "efficientnet_v2_s_seed42",
+  "seed": 42,
+  "model": "efficientnet_v2_s",
+  "checkpoint_sha256": "aa61aa1d12390ee9e0abdb420fe56588734245262b926afcc3817b620a3d3e42",
+  "parameters": 20192860,
+  "flops_registered_formulas": 5697262464,
+  "gflops_registered_formulas": 5.697262464,
+  "operator_flops": {
+    "aten.convolution": 5697231744,
+    "aten.addmm": 30720
+  },
+  "encountered_operator_calls": {
+    "aten.convolution": 170,
+    "aten.cudnn_batch_norm": 110,
+    "aten.silu_": 102,
+    "aten.add_": 35,
+    "aten.mean": 31,
+    "aten.sigmoid": 30,
+    "aten.mul": 30,
+    "aten.view": 1,
+    "aten.t": 1,
+    "aten.addmm": 1
+  },
+  "operators_without_registered_formula": {
+    "aten.cudnn_batch_norm": 110,
+    "aten.silu_": 102,
+    "aten.add_": 35,
+    "aten.mean": 31,
+    "aten.sigmoid": 30,
+    "aten.mul": 30,
+    "aten.view": 1,
+    "aten.t": 1
+  },
+  "flops_limit": "Shape-based registered formula counts, not a complete hardware instruction count. One multiply-add counts as two FLOPs; uncounted operators retained above.",
+  "cuda_median_ms": 16.271360397338867,
+  "cuda_p95_ms": 17.990758037567137,
+  "host_wall_median_ms": 16.304628999932902,
+  "host_wall_p95_ms": 18.02458359990169,
+  "block_median_ms": [
+    16.281168937683105,
+    16.239983558654785,
+    16.2706880569458,
+    16.479104042053223,
+    16.153311729431152
+  ],
+  "path": "Full frozen forward including auxiliary heads where present; model only, batch1 FP32; no preprocess, transfers, loading or XAI.",
+  "completed_utc": "2026-11-16T15:58:53.086362+00:00"
+}

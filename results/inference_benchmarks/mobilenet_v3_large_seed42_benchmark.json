@@ -1,0 +1,53 @@
+{
+  "job_id": "mobilenet_v3_large_seed42",
+  "seed": 42,
+  "model": "mobilenet_v3_large",
+  "checkpoint_sha256": "40028c6beeed693f222e311c8c75ff0795187d4793eceb97e30861f3c011ba68",
+  "parameters": 4217404,
+  "flops_registered_formulas": 430650240,
+  "gflops_registered_formulas": 0.43065024,
+  "operator_flops": {
+    "aten.convolution": 428161920,
+    "aten.addmm": 2488320
+  },
+  "encountered_operator_calls": {
+    "aten.convolution": 62,
+    "aten.cudnn_batch_norm": 46,
+    "aten.hardswish_": 21,
+    "aten.relu_": 11,
+    "aten.add_": 10,
+    "aten.mean": 9,
+    "aten.relu": 8,
+    "aten.hardsigmoid": 8,
+    "aten.mul": 8,
+    "aten.view": 1,
+    "aten.t": 2,
+    "aten.addmm": 2
+  },
+  "operators_without_registered_formula": {
+    "aten.cudnn_batch_norm": 46,
+    "aten.hardswish_": 21,
+    "aten.relu_": 11,
+    "aten.add_": 10,
+    "aten.mean": 9,
+    "aten.relu": 8,
+    "aten.hardsigmoid": 8,
+    "aten.mul": 8,
+    "aten.view": 1,
+    "aten.t": 2
+  },
+  "flops_limit": "Shape-based registered formula counts, not a complete hardware instruction count. One multiply-add counts as two FLOPs; uncounted operators retained above.",
+  "cuda_median_ms": 5.996671915054321,
+  "cuda_p95_ms": 6.7487726449966425,
+  "host_wall_median_ms": 6.0320554999862,
+  "host_wall_p95_ms": 6.7924747500683225,
+  "block_median_ms": [
+    5.993311882019043,
+    5.970927953720093,
+    6.004719972610474,
+    6.007888078689575,
+    6.03006386756897
+  ],
+  "path": "Full frozen forward including auxiliary heads where present; model only, batch1 FP32; no preprocess, transfers, loading or XAI.",
+  "completed_utc": "2026-11-16T15:58:33.499814+00:00"
+}

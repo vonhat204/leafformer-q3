@@ -1,0 +1,147 @@
+{
+  "protocol_id": "KD_MATCHED_PREPARATION_R1",
+  "status": "FROZEN_DESIGN_NOT_TRAINING_RELEASE",
+  "created_utc": "2026-10-15T00:07:01.373193+00:00",
+  "parent_release": {
+    "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\21_phat_hanh_thi_nghiem\\released_r1\\source\\EXPERIMENT_RELEASE.json",
+    "bytes": 7679,
+    "sha256": "080a8d2474976001e2744ad88d0f0c79508c7db322fca18a16a6549c65b05f57"
+  },
+  "parent_recipe": {
+    "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\21_phat_hanh_thi_nghiem\\released_r1\\source\\TRAINING_RECIPE.json",
+    "bytes": 5894,
+    "sha256": "1c52fbcc3d2db26db8f8db645fc95be7bae5154d62327eb2291409175698afe5"
+  },
+  "parent_environment": {
+    "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\21_phat_hanh_thi_nghiem\\released_r1\\source\\ENVIRONMENT_LOCK.json",
+    "bytes": 3922,
+    "sha256": "a8c84503ec5f6783cac280cd3f9d36e1a09e2247c4e139bf003f8e24f7a116fa"
+  },
+  "source_files": {
+    "kd_reference_math.py": {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\24_kd_doi_chung_chuan_bi\\r1\\kd_reference_math.py",
+      "bytes": 1805,
+      "sha256": "c047d26748a2c650bd3dda34744ba4eb1a115734642672f66750639629032956"
+    },
+    "kd_objective_kaggle.py": {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\24_kd_doi_chung_chuan_bi\\r1\\kd_objective_kaggle.py",
+      "bytes": 1948,
+      "sha256": "a7cb7c8e357d98e3498ff8dd75a5394beb056f43062537e838ee36fcbbae8ec8"
+    },
+    "self_check_reference.py": {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\24_kd_doi_chung_chuan_bi\\r1\\self_check_reference.py",
+      "bytes": 3480,
+      "sha256": "ae1e90c3c9e218251fb1a6a91a7f407676d2fb0be48d1fed8a2f982b561e6e6d"
+    },
+    "check_parent_readiness.py": {
+      "path": "<LOCAL_WORKSPACE_PATH> Tiến - UIT\\Q3\\tổng hợp làm sạch ngày 15-10\\24_kd_doi_chung_chuan_bi\\r1\\check_parent_readiness.py",
+      "bytes": 5634,
+      "sha256": "917115bad1fb0e03730d6fba3322b008f9846e31aab3ba49905410839dfa7fb8"
+    }
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "student": "adaptive_softmax",
+  "teacher": "efficientnet_v2_s",
+  "scope": "Secondary post-hoc internal comparison with reference labels; no biological independence or external validation claim.",
+  "rationale": "Isolate an additive distillation term while preserving every supervised-loss coefficient from the released NoKD control. This is a new controlled protocol, not a replication of the historical convex mixture objective.",
+  "teacher_policy": {
+    "parent_job_pattern": "efficientnet_v2_s_seed{seed}",
+    "same_seed_mapping": true,
+    "selection": "Use the prespecified teacher for each seed, selected on validation macro-F1 with earliest exact tie. Never replace a weak teacher or choose among seeds based on accuracy.",
+    "requirements": [
+      "Fresh weights on this released train split only",
+      "Native and executed notebook verified",
+      "No test predictions or test-image training",
+      "Checkpoint path/bytes/release/class order verified"
+    ],
+    "forbidden": "Historical teacher checkpoints potentially exposed to the new test split",
+    "mode": "eval, requires_grad=False, no_grad forward; same augmented tensor as student",
+    "checkpoint_loading": "On Kaggle only, torch.load(weights_only=True) for best.pth; fail rather than weakening loader if unsupported."
+  },
+  "control_policy": {
+    "parent_job_pattern": "adaptive_softmax_seed{seed}",
+    "reuse_parent_fit": true,
+    "validity": "Reuse only after paired runtime proves exact student initialization and train-order/augmentation equality with the locked parent. Parent result must be complete and verified.",
+    "no_historical_checkpoint_resume": true
+  },
+  "loss": {
+    "supervised": "Exact released main CE(label_smoothing=0.1) + 0.15*(CNN auxiliary CE + Transformer auxiliary CE)",
+    "temperature": 4.0,
+    "coefficient": 0.45,
+    "reduction": "batchmean",
+    "direction": "KL(p_teacher || p_student)",
+    "distillation": "T^2 * mean_batch sum_class p_teacher(T) * (log p_teacher(T) - log p_student(T))",
+    "total": "L_supervised + 0.45 * L_distillation",
+    "teacher_gradient": false,
+    "auxiliary_KD": false,
+    "constants_scope": "One fixed secondary setting selected before any new KD fits; no sweep or test tuning. No claim that these constants are optimal.",
+    "validation_selection": "Unchanged validation macro-F1 from main head; never teacher agreement or test accuracy."
+  },
+  "paired_controls": [
+    "Same 5,859 train / 1,258 validation rows, group split, label order and n05 cache",
+    "Same initial student full-state and common-state hashes for matching seed",
+    "Load/freeze teacher before resetting all student RNGs; preserve random stream for student dropout and DataLoader",
+    "Identical per-epoch sampler order and deterministic SHA/seed/epoch transforms",
+    "Same FP32, AdamW, cosine schedule, clip norm, batch size, maximum 60 epochs and patience 15",
+    "Teacher stays eval with frozen parameters and buffers; teacher forwards must not advance student CPU/CUDA RNG",
+    "Same available-quota, max-wall budget and failure preservation; time-limited runs remain incomplete"
+  ],
+  "new_fit_jobs": [
+    {
+      "job_id": "adaptive_kd_seed42",
+      "seed": 42,
+      "teacher_job": "efficientnet_v2_s_seed42",
+      "control_job": "adaptive_softmax_seed42"
+    },
+    {
+      "job_id": "adaptive_kd_seed123",
+      "seed": 123,
+      "teacher_job": "efficientnet_v2_s_seed123",
+      "control_job": "adaptive_softmax_seed123"
+    },
+    {
+      "job_id": "adaptive_kd_seed2026",
+      "seed": 2026,
+      "teacher_job": "efficientnet_v2_s_seed2026",
+      "control_job": "adaptive_softmax_seed2026"
+    }
+  ],
+  "execution_order": "After the 15 released base fits and all six required parent receipts; no extra GPU job concurrently.",
+  "evidence_required": [
+    "Teacher provenance and checkpoint bytes",
+    "Before/after frozen teacher state hashes",
+    "Student initial state hashes matched to NoKD",
+    "All epoch train orders matched to NoKD for shared epochs",
+    "Separate sample-weighted supervised/KD/total train losses",
+    "All validation logits, probabilities, metrics and selections",
+    "Keep every seed, lower KD result, partial run and failure"
+  ],
+  "runtime_tests_required": [
+    "lambda=0 returns exact supervised tensor and identical one-step student update",
+    "FP32 PyTorch loss/gradient agrees with pure arithmetic reference within predeclared tolerance",
+    "Teacher is detached with no gradients; state and RNG unchanged after forward",
+    "No train/test membership crossing; no test rows passed to training/evaluation",
+    "New paired trainer saves sufficient native records and passes verifier",
+    "Single-T4 memory preflight for student and teacher together at batch32"
+  ],
+  "analysis": {
+    "primary": "Paired KD-minus-NoKD test macro-F1 by prespecified seed, only after all selected checkpoints frozen.",
+    "secondary": [
+      "Accuracy",
+      "Per-class precision/recall/F1",
+      "Confusion matrices",
+      "Training time/peak memory",
+      "All run statuses"
+    ],
+    "variability": "Report 3 individual seeds and mean/SD; three seeds do not establish broad superiority.",
+    "no_test_selection": true,
+    "no_drop_low_results": true
+  },
+  "training_allowed": false,
+  "test_evaluation_allowed": false,
+  "paper_rewrite": "WAIT_FOR_NHAT"
+}
